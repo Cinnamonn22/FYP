@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMB-SmartAttend | TVETMARA Besut</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root { 
+            --primary: #003366; 
+            --accent: #1a73e8; 
+            --success: #10b981; 
+            --risk: #ef4444; 
+            --bg-soft: #e9f0f7; 
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--bg-soft);
+            margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden; color: #1e293b;
+        }
+
+        /* --- NAVIGATION CONTROL --- */
+        #login-section, #student-section, #dashboard-section, .sub-page-view { display: none; }
+
+        /* --- 1. LOGIN PAGE --- */
+        .login-view { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: linear-gradient(135deg, #002244 0%, #004488 100%); }
+        .login-card { background: white; padding: 50px 35px; width: 90%; max-width: 400px; border-radius: 45px; box-shadow: 0px 20px 40px rgba(0,0,0,0.2); text-align: center; }
+        .login-card img { width: 160px; margin-bottom: 20px; }
+        .login-card h2 { color: var(--primary); margin: 0; font-size: 26px; font-weight: 800; text-transform: uppercase; }
+
+        /* --- 2. STUDENT PORTAL --- */
+        .app-header { background: var(--primary); height: 160px; width: 100%; padding: 30px 20px; box-sizing: border-box; color: white; display: flex; justify-content: space-between; align-items: flex-start; border-radius: 0 0 35px 35px; }
+        .app-header h2 { margin: 0; font-size: 22px; font-weight: 600; }
+
+        .profile-card { background: white; width: 90%; max-width: 420px; margin: -85px auto 20px; border-radius: 25px; padding: 30px 20px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.1); position: relative; z-index: 10; }
+        .avatar { width: 100px; height: 100px; border-radius: 50%; border: 6px solid white; margin: -80px auto 10px; display: block; box-shadow: 0 8px 20px rgba(0,0,0,0.15); background: #fff; object-fit: cover; object-position: top; }
+
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; padding: 15px; max-width: 500px; margin: 0 auto; }
+        .tile { background: white; border-radius: 22px; padding: 25px 5px; text-align: center; box-shadow: 0 6px 15px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s ease; border: 1.5px solid #f1f5f9; outline: none; }
+        .tile:hover { transform: translateY(-8px); border-color: var(--accent); }
+        .tile-icon { font-size: 32px; margin-bottom: 8px; display: block; }
+        .tile-label { font-weight: 600; color: #475569; font-size: 11px; text-transform: uppercase; }
+
+        /* --- 3. SUB PAGES --- */
+        .sub-page-view { padding: 40px 20px; text-align: center; min-height: 100vh; background: #f8fafc; }
+        
+        /* CONTENT BOX: Dikecilkan sikit supaya simetri */
+        .content-box { 
+            background: white; padding: 35px; border-radius: 35px; box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            max-width: 450px; margin: 0 auto; text-align: center; border: 1px solid #edf2f7;
+        }
+        .back-btn { background: var(--primary); color: white; border: none; font-weight: 700; padding: 12px 25px; border-radius: 15px; cursor: pointer; margin-bottom: 30px; }
+        
+        .circle-wrap { margin: 20px auto; width: 140px; height: 140px; background: #f1f5f9; border-radius: 50%; border: 10px solid #e2e8f0; display: flex; align-items: center; justify-content: center; }
+        .circle-wrap h1 { font-size: 38px; margin: 0; color: var(--accent); font-weight: 800; }
+
+        /* TABLE FIX: Supaya nampak rapat dan simetri */
+        .table-wrapper { overflow-x: auto; background: white; border-radius: 20px; border: 1px solid #eee; margin-top: 10px; width: 100%; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 15px 10px; border-bottom: 1px solid #f1f5f9; text-align: center; }
+        th { background: #f8fafc; color: var(--primary); font-size: 10px; text-transform: uppercase; }
+
+        input, select, .btn-main { width: 100%; padding: 16px; margin: 10px 0; border: 1.5px solid #e2e8f0; border-radius: 20px; box-sizing: border-box; font-family: inherit; font-size: 15px; outline: none; }
+        .btn-main { background: var(--primary); color: white; border: none; font-weight: 800; cursor: pointer; }
+        .btn-success { background: var(--success); }
+    </style>
+</head>
+<body>
+
+    <!-- 1. LOGIN -->
+    <div id="login-section" class="login-view" style="display: flex;">
+        <div class="login-card">
+            <img src="logotvetmarabesut.png" alt="Logo">
+            <h2>TVETMARA BESUT</h2>
+            <p>Smart Student Portal</p>
+            <input type="text" id="userid" placeholder="Student ID / Staff ID">
+            <input type="password" id="pass" placeholder="Password (Default: ikm123)">
+            <select id="role"><option value="student">Student</option><option value="lecturer">Lecturer</option></select>
+            <button class="btn-main" id="loginBtn">LOG IN</button>
+        </div>
+    </div>
+
+    <!-- 2. STUDENT HOME -->
+    <div id="student-section">
+        <div class="app-header">
+            <h2>Home</h2>
+            <button onclick="logout()" style="background:rgba(255,255,255,0.2); border:none; color:white; padding: 8px 15px; border-radius: 12px; font-weight:bold; cursor:pointer;">Logout</button>
+        </div>
+        <div class="profile-card">
+            <img id="profile-img-display" src="myphoto.png" class="avatar">
+            <h3 id="welcome-name">...</h3>
+            <p id="welcome-id">...</p>
+            <p id="welcome-class" style="color: var(--accent); font-weight: 800; margin-top: 5px; font-size: 14px;">...</p>
+        </div>
+        <div class="menu-grid">
+            <div class="tile tile-active" onclick="navigateTo('page-submit')"><span class="tile-icon">📍</span><span class="tile-label">Attend</span></div>
+            <div class="tile" onclick="navigateTo('page-history')"><span class="tile-icon">🕒</span><span class="tile-label">History</span></div>
+            <div class="tile" onclick="navigateTo('page-stats')"><span class="tile-icon">📈</span><span class="tile-label">Analytics</span></div>
+            <div class="tile" onclick="navigateTo('page-security')"><span class="tile-icon">🛡️</span><span class="tile-label">Security</span></div>
+            <div class="tile" onclick="navigateTo('page-subjects')"><span class="tile-icon">📚</span><span class="tile-label">Courses</span></div>
+            <div class="tile" onclick="navigateTo('page-help')"><span class="tile-icon">🤝</span><span class="tile-label">Support</span></div>
+        </div>
+    </div>
+
+    <!-- 3. ATTENDANCE SUBMIT -->
+    <div id="page-submit" class="sub-page-view">
+        <button class="back-btn" onclick="navigateTo('student-section')">← BACK HOME</button>
+        <div class="content-box">
+            <h2>Verify Presence</h2>
+            <select id="subject-select">
+                <option value="">-- Choose Subject --</option>
+                <option value="Cloud Computing 1">Cloud Computing 1 (DFK40133)</option>
+                <option value="Virtualization Technology">Virtualization Technology (DFK40153)</option>
+                <option value="Cloud Security">Cloud Security (DFK40143)</option>
+            </select>
+            <button id="submitAttendance" class="btn-main btn-success">SUBMIT NOW</button>
+            <div id="gps-status" style="font-size:11px; margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <!-- 4. LOG HISTORY (SIAP SIMETRI) -->
+    <div id="page-history" class="sub-page-view">
+        <button class="back-btn" onclick="navigateTo('student-section')">← BACK HOME</button>
+        <div class="content-box">
+            <h2 style="margin-top:0;">Log History</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th style="width:50%;">Date & Time</th><th style="width:50%;">Subject</th></tr></thead>
+                    <tbody id="hist-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-stats" class="sub-page-view">
+        <button class="back-btn" onclick="navigateTo('student-section')">← BACK HOME</button>
+        <div class="content-box">
+            <h2>Analytics</h2>
+            <div class="circle-wrap"><h1 id="stat-percentage">0%</h1></div>
+            <p style="color:#64748b; font-size:13px;">Attended: <span id="stat-count" style="font-weight:bold;">0</span> / <span id="stat-total-conducted">14</span> sessions</p>
+        </div>
+    </div>
+
+    <div id="page-security" class="sub-page-view">
+        <button class="back-btn" onclick="navigateTo('student-section')">← BACK HOME</button>
+        <div class="content-box">
+            <h2>Security Settings</h2>
+            <input type="password" id="new-password" placeholder="New Password">
+            <hr>
+            <p style="font-size:13px; font-weight:bold;">Update Profile Photo</p>
+            <input type="file" id="photo-input" accept="image/*" style="font-size:12px; padding:10px;">
+            <button id="saveProfileBtn" class="btn-main" style="margin-top:10px;">SAVE UPDATES</button>
+        </div>
+    </div>
+
+    <div id="page-subjects" class="sub-page-view">
+        <button class="back-btn" onclick="navigateTo('student-section')">← BACK</button>
+        <div class="content-box">
+            <h2>Course List</h2>
+            <table><tr><td>DFK40133</td><td>Cloud Computing 1</td></tr><tr><td>DFK40143</td><td>Cloud Security</td></tr><tr><td>DFK40153</td><td>Virtualization Tech</td></tr></table>
+        </div>
+    </div>
+
+    <!-- 5. HELP DESK (DIKEMASKINI: LEBIH CANGGIH & LENGKAP) -->
+    <div id="page-help" class="sub-page-view">
+        <button class="back-btn" onclick="navigateTo('student-section')">← BACK HOME</button>
+        <div class="content-box">
+            <h2 style="margin-top:0;">Support Center</h2>
+            <div style="background: #f0f7ff; padding: 20px; border-radius: 20px; border: 1px solid #dbeafe; text-align: left;">
+                <p style="font-weight: bold; color: var(--primary); margin-bottom: 10px;">System Administrator</p>
+                <p style="margin: 5px 0;"><strong>Siti Anis Aleya</strong></p>
+                <p style="margin: 5px 0; font-size: 14px;">📧 anisaleya565@gmail.com</p>
+                <p style="margin: 5px 0; font-size: 14px;">📞 014-9746344</p>
+                <hr style="border: 0; border-top: 1px solid #dbeafe; margin: 15px 0;">
+                <p style="font-size: 11px; color: #64748b;">Available: Mon - Fri (8:00 AM - 5:00 PM)<br>Contact for technical issues regarding TMB-SmartAttend.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LECTURER DASHBOARD -->
+    <div id="dashboard-section" class="sub-page-view" style="background:#f1f5f9;">
+        <h2 style="font-weight: 800;">COMMAND CENTER</h2>
+        <div class="dashboard-grid">
+            <div class="stat-box"><span>TOTAL PRESENT</span><h1 id="total-present">0</h1></div>
+            <div style="background:white; padding:15px; border-radius:20px; width:320px;"><canvas id="attendanceChart" height="160"></canvas></div>
+        </div>
+        <div class="content-box" style="max-width:900px; background:white; text-align:left;">
+            <div class="table-wrapper" style="border:none;"><table><thead><tr><th>Time</th><th>Name</th><th>Subject</th></tr></thead><tbody id="attendance-list"></tbody></table></div>
+            <button onclick="logout()" class="btn-main" style="max-width:150px; background:#64748b; margin: 20px auto; display:block;">LOGOUT</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB3Gv5yCq2gijw_HZ_FKyp73n9IarYLMqE",
+            authDomain: "kehadiran-ikm-besut.firebaseapp.com",
+            projectId: "kehadiran-ikm-besut",
+            storageBucket: "kehadiran-ikm-besut.firebasestorage.app",
+            messagingSenderId: "366699628333",
+            appId: "1:366699628333:web:b1a48f57da6814164535a4",
+            measurementId: "G-6QCS7SXL9T"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        let myChart;
+
+        window.navigateTo = (id) => {
+            document.querySelectorAll("#login-section, #student-section, #dashboard-section, .sub-page-view").forEach(s => s.style.display = "none");
+            const t = document.getElementById(id); if(t) t.style.display = (id==='login-section'?'flex':'block');
+            if(id === 'page-history' || id === 'page-stats') loadStudentData();
+        };
+
+        window.onload = () => {
+            const saved = localStorage.getItem("ikm_user");
+            if (saved) { const u = JSON.parse(saved); if(u.role==='lecturer'||u.class==='Lecturer'){navigateTo('dashboard-section');startDashboard();} else {navigateTo('student-section');updateUI(u);}}
+        };
+
+        document.getElementById("loginBtn").onclick = async () => {
+            const i = document.getElementById("userid").value, p = document.getElementById("pass").value, r = document.getElementById("role").value;
+            const snap = await getDoc(doc(db, "Student-Attendance", i));
+            if (snap.exists() && snap.data().password == p) {
+                const d = snap.data(), u = { user_id: i, name: d.name || d.nama, class: d.class || d.kelas, role: r, photo: d.photo || "" };
+                localStorage.setItem("ikm_user", JSON.stringify(u));
+                showMainPage(u);
+            } else alert("Invalid Login!");
+        };
+
+        function showMainPage(u) {
+            if (u.class === 'Lecturer' || u.role === 'lecturer') { navigateTo('dashboard-section'); startDashboard(); }
+            else { navigateTo('student-section'); updateUI(u); }
+        }
+
+        function updateUI(u) {
+            document.getElementById("welcome-name").innerText = u.name;
+            document.getElementById("welcome-id").innerText = u.user_id;
+            document.getElementById("welcome-class").innerText = u.class + " - TVETMARA BESUT";
+            document.getElementById("profile-img-display").src = u.photo || (u.user_id === "DFK240722" ? "myphoto.png" : "https://cdn-icons-png.flaticon.com/512/3135/3135715.png");
+        }
+
+        const getDist = (la1, lo1, la2, lo2) => {
+            const R = 6371e3; const dLa = (la2-la1)*Math.PI/180; const dLo = (lo2-lo1)*Math.PI/180;
+            const a = Math.sin(dLa/2)*Math.sin(dLa/2) + Math.cos(la1*Math.PI/180)*Math.cos(la2*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        }
+
+        document.getElementById('submitAttendance').onclick = async () => {
+            const s = document.getElementById("subject-select").value, u = JSON.parse(localStorage.getItem("ikm_user"));
+            if(!s) return alert("Select Subject");
+            document.getElementById("gps-status").innerText = "Checking GPS...";
+            navigator.geolocation.getCurrentPosition(async (p) => {
+                const d = getDist(p.coords.latitude, p.coords.longitude, 5.7607, 102.5028);
+                if (d > 7000) return alert("Too far from campus!");
+                await addDoc(collection(db, "attendance"), { user_id: u.user_id, name: u.name, subject: s, class: u.class.split(" - ")[0], status: "Present", time: serverTimestamp() });
+                alert("Attendance Recorded!"); navigateTo('student-section');
+            }, (err) => alert("Enable GPS!"), { enableHighAccuracy: true });
+        };
+
+        async function loadStudentData() {
+            const u = JSON.parse(localStorage.getItem("ikm_user"));
+            onSnapshot(query(collection(db, "attendance"), where("user_id", "==", u.user_id)), (snap) => {
+                let dArr = []; snap.forEach(d => dArr.push(d.data()));
+                dArr.sort((a,b) => (b.time?.toMillis() || 0) - (a.time?.toMillis() || 0));
+                let hStr = ""; dArr.forEach(r => hStr += `<tr><td>${r.time?.toDate().toLocaleString([], {hour:'2-digit', minute:'2-digit'})}</td><td>${r.subject}</td></tr>`);
+                document.getElementById("hist-list").innerHTML = hStr || "<tr><td colspan='2'>-</td></tr>";
+                const p = Math.min((snap.size / 14) * 100, 100);
+                document.getElementById("stat-percentage").innerText = p.toFixed(0) + "%";
+            });
+        }
+
+        function startDashboard() {
+            onSnapshot(query(collection(db, "attendance"), orderBy("time", "desc")), (snap) => {
+                let counts = { "Cloud Computing 1": 0, "Virtualization Technology": 0, "Cloud Security": 0 }, listHTML = "";
+                snap.forEach(doc => { const r = doc.data(); counts[r.subject]++; listHTML += `<tr><td>${r.time?.toDate().toLocaleTimeString() || ""}</td><td>${r.name}</td><td>${r.subject}</td></tr>`; });
+                document.getElementById("total-present").innerText = snap.size;
+                document.getElementById("attendance-list").innerHTML = listHTML;
+                const ctx = document.getElementById('attendanceChart').getContext('2d');
+                if (myChart) myChart.destroy();
+                myChart = new Chart(ctx, { type: 'doughnut', data: { labels: ['Cloud 1', 'Virtual', 'Sec'], datasets: [{ data: Object.values(counts), backgroundColor: ['#003366', '#10b981', '#f59e0b'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false } });
+            });
+        }
+
+        document.getElementById('saveProfileBtn').onclick = async () => {
+            const n = document.getElementById('new-password').value, fI = document.getElementById('photo-input'), u = JSON.parse(localStorage.getItem("ikm_user"));
+            let updates = {}; if (n) updates.password = n;
+            if (fI.files[0]) {
+                const r = new FileReader(); r.onload = async (e) => { updates.photo = e.target.result; await updateDoc(doc(db, "Student-Attendance", u.user_id), updates); u.photo = updates.photo; localStorage.setItem("ikm_user", JSON.stringify(u)); alert("Updated!"); navigateTo('student-section'); }; r.readAsDataURL(fI.files[0]);
+            } else if (n) { await updateDoc(doc(db, "Student-Attendance", u.user_id), updates); alert("Updated!"); navigateTo('student-section'); }
+        };
+
+        window.logout = () => { localStorage.removeItem("ikm_user"); location.reload(); };
+    </script>
+</body>
+</html>
